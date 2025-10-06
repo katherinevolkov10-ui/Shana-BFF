@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yohshana 💜</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap');
+
+  body {
+    background: radial-gradient(circle at top, #c19bf5, #4b1248, #2b0000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #ffb6c1;
+    text-shadow: 0 0 10px #fff;
+  }
+
+  .click-box {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ffb6c1;
+    border-radius: 20px;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ffb6c1, 0 0 40px #800020;
+    animation: glow 2s infinite alternate;
+    margin-top: 20px;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 10px #ffb6c1; }
+    to { box-shadow: 0 0 30px #800020, 0 0 50px #ffb6c1; }
+  }
+
+  .vow-box {
+    display: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 30px;
+    width: 70%;
+    font-size: 1.3rem;
+    color: #ffe6f0;
+    line-height: 1.7;
+    box-shadow: 0 0 20px #ffb6c1;
+    animation: fadeIn 2s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .final-text {
+    display: none;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #ffb6c1;
+    margin-top: 40px;
+    animation: popIn 2s ease-out forwards;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>For My Best Friend 💞</h1>
+<div class="click-box" id="clickBox">Click Me 💫</div>
+<div class="vow-box" id="vowBox"></div>
+<div class="final-text" id="finalText">3rd October 2025 — Best Friends Forever 💜</div>
+<canvas id="fireworks"></canvas>
+
+<audio id="bgMusic" src="Bruno Mars - Count on Me (Official Lyric Video).mp3" autoplay loop></audio>
+
+<script>
+  const clickBox = document.getElementById("clickBox");
+  const vowBox = document.getElementById("vowBox");
+  const finalText = document.getElementById("finalText");
+  const music = document.getElementById("bgMusic");
+
+  const vowText = `Yohshana, I know I said this all already but I feel like it's not enough and with you being stressed I wanna make you happy. Just so you know you're not just my best friend, YOU'RE MY SOULMATE and I meant it with all my life. I wanna be there for you so don't think twice to tell me anything, I want to be your safe place. I hope you can rely on me whenever you need it. I just love you so freaking much. After all, we're best friends forever and I promise to be loyal to you and to not keep secrets from you. I LOVE YOU DEYY!`;
+
+  let i = 0;
+
+  clickBox.addEventListener("click", () => {
+  const audio = document.getElementById("bgMusic");
+  audio.play();
+  clickBox.style.display = "none";
+  vowBox.style.display = "block";
+  typeWriter();
+  launchFireworks();
+  setTimeout(() => {
+    finalText.style.display = "block";
+  }, 20000);
+});
+
+
+  function typeWriter() {
+    if (i < vowText.length) {
+      vowBox.innerHTML += vowText.charAt(i);
+      i++;
+      setTimeout(typeWriter, 60);
+    }
+  }
+
+  // Fireworks effect
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function launchFireworks() {
+    for (let n = 0; n < 50; n++) {
+      particles.push({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 8,
+        vy: (Math.random() - 0.5) * 8,
+        alpha: 1,
+        color: `hsl(${Math.random() * 360}, 100%, 70%)`
+      });
+    }
+    animateFireworks();
+  }
+
+  function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, index) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= 0.02;
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4, 0, 2 * Math.PI);
+      ctx.fill();
+      if (p.alpha <= 0) particles.splice(index, 1);
+    });
+    ctx.globalAlpha = 1;
+    if (particles.length > 0) requestAnimationFrame(animateFireworks);
+  }
+
+</script>
+</body>
+</html>
